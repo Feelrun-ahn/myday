@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1028 734" width="1028" height="734">
+<rect width="1028" height="734" fill="#E9E9E7"/>
+<defs>
+<clipPath id="m0"><rect x="0" y="0" width="220" height="220" rx="49"/></clipPath>
+<clipPath id="m1"><rect x="0" y="0" width="220" height="220" rx="49"/></clipPath>
+<clipPath id="m2"><rect x="0" y="0" width="220" height="220" rx="49"/></clipPath>
+<clipPath id="m3"><rect x="0" y="0" width="220" height="220" rx="49"/></clipPath>
+<clipPath id="m4"><rect x="0" y="0" width="220" height="220" rx="49"/></clipPath>
+</defs>
+<g transform="translate(80,40)">
+<rect x="3" y="6" width="220" height="220" rx="49" fill="rgba(0,0,0,0.10)"/>
+<g clip-path="url(#m0)"><g transform="scale(0.21484375)">
+  
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <g>
+    <!-- 4x4 격자. 앱의 주간 시간표 셀을 그대로 축약했다. -->
+    <!-- 1행 -->
+    <rect x="272" y="272" width="106" height="106" rx="24" fill="#FF9E80"/>
+    <rect x="392" y="272" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="512" y="272" width="106" height="106" rx="24" fill="#66D9E8"/>
+    <rect x="632" y="272" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <!-- 2행 -->
+    <rect x="272" y="392" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="392" y="392" width="106" height="106" rx="24" fill="#FFD75E"/>
+    <rect x="512" y="392" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="632" y="392" width="106" height="106" rx="24" fill="#7BD88F"/>
+    <!-- 3행 -->
+    <rect x="272" y="512" width="106" height="106" rx="24" fill="#6FB8F5"/>
+    <rect x="392" y="512" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="512" y="512" width="106" height="106" rx="24" fill="#FFB570"/>
+    <rect x="632" y="512" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <!-- 4행 -->
+    <rect x="272" y="632" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="392" y="632" width="106" height="106" rx="24" fill="#B8A6FF"/>
+    <rect x="512" y="632" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="632" y="632" width="106" height="106" rx="24" fill="#F0F0EC"/>
+  </g>
+</g></g>
+</g>
+<text x="190.0" y="294" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="600" fill="#111">1. 격자</text>
+<text x="190.0" y="316" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="#77776f">시간표 그 자체</text>
+<g transform="translate(404,40)">
+<rect x="3" y="6" width="220" height="220" rx="49" fill="rgba(0,0,0,0.10)"/>
+<g clip-path="url(#m1)"><g transform="scale(0.21484375)">
+  
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <g>
+    <!-- 카드 3장이 쌓인 모습. 가운데가 '지금 이 수업'. -->
+    <rect x="268" y="290" width="488" height="128" rx="40" fill="#F7F7F5"/>
+    <rect x="304" y="330" width="26" height="48" rx="13" fill="#FFD75E"/>
+    <rect x="368" y="342" width="200" height="24" rx="12" fill="#D8D8D2"/>
+
+    <!-- 강조되는 가운데 카드 -->
+    <rect x="244" y="440" width="536" height="144" rx="44" fill="#111111"/>
+    <rect x="288" y="486" width="30" height="52" rx="15" fill="#66D9E8"/>
+    <rect x="356" y="498" width="240" height="28" rx="14" fill="#FFFFFF"/>
+    <rect x="628" y="500" width="108" height="24" rx="12" fill="rgba(255,255,255,0.32)"/>
+
+    <rect x="268" y="606" width="488" height="128" rx="40" fill="#F7F7F5"/>
+    <rect x="304" y="646" width="26" height="48" rx="13" fill="#6FB8F5"/>
+    <rect x="368" y="658" width="164" height="24" rx="12" fill="#D8D8D2"/>
+  </g>
+</g></g>
+</g>
+<text x="514.0" y="294" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="600" fill="#111">2. 교시 행</text>
+<text x="514.0" y="316" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="#77776f">앱 홈 화면 한 줄</text>
+<g transform="translate(728,40)">
+<rect x="3" y="6" width="220" height="220" rx="49" fill="rgba(0,0,0,0.10)"/>
+<g clip-path="url(#m2)"><g transform="scale(0.21484375)">
+  
+  <rect width="1024" height="1024" fill="#111111"/>
+  <g>
+    <!-- 월~금. 높이가 그날 교시 수를 뜻한다. -->
+    <rect x="300" y="452" width="56" height="272" rx="28" fill="#FF9E80"/>
+    <rect x="388" y="380" width="56" height="344" rx="28" fill="#FFD75E"/>
+    <rect x="476" y="300" width="56" height="424" rx="28" fill="#66D9E8"/>
+    <rect x="564" y="380" width="56" height="344" rx="28" fill="#7BD88F"/>
+    <rect x="652" y="452" width="56" height="272" rx="28" fill="#B8A6FF"/>
+  </g>
+</g></g>
+</g>
+<text x="838.0" y="294" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="600" fill="#111">3. 색 막대</text>
+<text x="838.0" y="316" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="#77776f">요일별 교시 수</text>
+<g transform="translate(80,364)">
+<rect x="3" y="6" width="220" height="220" rx="49" fill="rgba(0,0,0,0.10)"/>
+<g clip-path="url(#m3)"><g transform="scale(0.21484375)">
+  
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <g fill="#111111">
+    <rect x="300" y="300" width="128" height="128" rx="30"/>
+    <rect x="448" y="300" width="128" height="128" rx="30"/>
+    <rect x="596" y="300" width="128" height="128" rx="30"/>
+    <rect x="300" y="448" width="128" height="128" rx="30"/>
+  </g>
+  <!-- 딱 한 칸만 색. 디자인 규칙(색은 시간표 셀에만)을 아이콘에서도 지킨다. -->
+  <rect x="448" y="448" width="128" height="128" rx="30" fill="#FFD75E"/>
+  <g fill="#111111">
+    <rect x="596" y="448" width="128" height="128" rx="30"/>
+    <rect x="300" y="596" width="128" height="128" rx="30"/>
+    <rect x="448" y="596" width="128" height="128" rx="30"/>
+    <rect x="596" y="596" width="128" height="128" rx="30"/>
+  </g>
+</g></g>
+</g>
+<text x="190.0" y="618" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="600" fill="#111">4. 미니멀</text>
+<text x="190.0" y="640" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="#77776f">한 칸만 색</text>
+<g transform="translate(404,364)">
+<rect x="3" y="6" width="220" height="220" rx="49" fill="rgba(0,0,0,0.10)"/>
+<g clip-path="url(#m4)"><g transform="scale(0.21484375)">
+  
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <g>
+    <rect x="300" y="304" width="288" height="52" rx="26" fill="#F0F0EC"/>
+    <rect x="300" y="304" width="112" height="52" rx="26" fill="#FF9E80"/>
+
+    <rect x="300" y="384" width="376" height="52" rx="26" fill="#F0F0EC"/>
+    <rect x="300" y="384" width="196" height="52" rx="26" fill="#FFD75E"/>
+
+    <!-- 오늘 -->
+    <rect x="272" y="464" width="452" height="60" rx="30" fill="#111111"/>
+    <rect x="272" y="464" width="228" height="60" rx="30" fill="#66D9E8"/>
+
+    <rect x="300" y="552" width="336" height="52" rx="26" fill="#F0F0EC"/>
+    <rect x="300" y="552" width="148" height="52" rx="26" fill="#7BD88F"/>
+
+    <rect x="300" y="632" width="264" height="52" rx="26" fill="#F0F0EC"/>
+    <rect x="300" y="632" width="180" height="52" rx="26" fill="#B8A6FF"/>
+  </g>
+</g></g>
+</g>
+<text x="514.0" y="618" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="600" fill="#111">5. 주간</text>
+<text x="514.0" y="640" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="#77776f">가로 행 + 오늘</text>
+</svg>

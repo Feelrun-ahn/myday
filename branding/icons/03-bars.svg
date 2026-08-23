@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>색 막대 — 요일별 교시 수</title>
+  <rect width="1024" height="1024" fill="#111111"/>
+  <g>
+    <!-- 월~금. 높이가 그날 교시 수를 뜻한다. -->
+    <rect x="300" y="452" width="56" height="272" rx="28" fill="#FF9E80"/>
+    <rect x="388" y="380" width="56" height="344" rx="28" fill="#FFD75E"/>
+    <rect x="476" y="300" width="56" height="424" rx="28" fill="#66D9E8"/>
+    <rect x="564" y="380" width="56" height="344" rx="28" fill="#7BD88F"/>
+    <rect x="652" y="452" width="56" height="272" rx="28" fill="#B8A6FF"/>
+  </g>
+</svg>

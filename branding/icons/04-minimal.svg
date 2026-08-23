@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>미니멀 — 흑백 격자에 오늘 한 칸만</title>
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <g fill="#111111">
+    <rect x="300" y="300" width="128" height="128" rx="30"/>
+    <rect x="448" y="300" width="128" height="128" rx="30"/>
+    <rect x="596" y="300" width="128" height="128" rx="30"/>
+    <rect x="300" y="448" width="128" height="128" rx="30"/>
+  </g>
+  <!-- 딱 한 칸만 색. 디자인 규칙(색은 시간표 셀에만)을 아이콘에서도 지킨다. -->
+  <rect x="448" y="448" width="128" height="128" rx="30" fill="#FFD75E"/>
+  <g fill="#111111">
+    <rect x="596" y="448" width="128" height="128" rx="30"/>
+    <rect x="300" y="596" width="128" height="128" rx="30"/>
+    <rect x="448" y="596" width="128" height="128" rx="30"/>
+    <rect x="596" y="596" width="128" height="128" rx="30"/>
+  </g>
+</svg>

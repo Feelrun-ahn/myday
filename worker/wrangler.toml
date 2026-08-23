@@ -1,0 +1,19 @@
+name = "myday-api"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+
+# NEIS 응답 캐시. 같은 반 학생들이 같은 시간표를 여러 번 부르지 않게 한다.
+#   wrangler kv namespace create NEIS_CACHE
+# 하고 나온 id 를 아래에 붙여넣는다.
+[[kv_namespaces]]
+binding = "NEIS_CACHE"
+id = "72986b23afff4bfbbd874ec270c75cdb"
+
+[vars]
+# 공개돼도 되는 값
+FIREBASE_PROJECT_ID = "myday-f4a17"
+
+# 비밀은 vars 가 아니라 secret 으로 넣는다:
+#   wrangler secret put NEIS_KEY
+#   wrangler secret put SERVICE_ACCOUNT_EMAIL
+#   wrangler secret put SERVICE_ACCOUNT_PRIVATE_KEY   ← PEM 전체, 줄바꿈 포함

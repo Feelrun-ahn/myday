@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이데이 초대</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{--bg:#fff;--surface:#f7f7f5;--ink:#111;--ink3:#9a9a92;--accent:#111;--line:#e4e4de}
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0e0e10;--surface:#181a1e;--ink:#f2f3f6;--ink3:rgba(242,243,246,.48);
+      --accent:#f2f3f6;--line:rgba(255,255,255,.12)}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:var(--bg);color:var(--ink);padding:24px;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;
+    line-height:1.6;letter-spacing:-.02em}
+  main{max-width:400px;width:100%;text-align:center}
+  h1{font-size:24px;font-weight:700;margin:0 0 6px;letter-spacing:-.03em}
+  p{color:var(--ink3);font-size:15px;margin:0 0 28px}
+  .code{background:var(--surface);border-radius:20px;padding:26px;margin-bottom:24px}
+  .code .n{font-size:34px;font-weight:700;letter-spacing:.14em;line-height:1.2}
+  .code .k{font-size:12px;color:var(--ink3);margin-top:8px}
+  a.btn{display:block;background:var(--accent);color:var(--bg);text-decoration:none;
+    border-radius:15px;padding:15px;font-size:16px;font-weight:600;margin-bottom:10px}
+  a.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .hint{font-size:13px;color:var(--ink3);margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">마이데이 초대</h1>
+  <p id="desc">앱에서 이 코드를 입력하면 연결됩니다.</p>
+
+  <div class="code">
+    <div class="n" id="code">----</div>
+    <div class="k" id="kind"></div>
+  </div>
+
+  <a class="btn" id="open" href="#">앱에서 열기</a>
+  <a class="btn ghost" id="store"
+     href="https://play.google.com/store/apps/details?id=kr.myday.app">앱 설치하기</a>
+
+  <p class="hint">앱이 이미 있다면 ‘앱에서 열기’ 를 누르세요.<br>
+    없다면 설치 후 이 링크를 다시 누르면 됩니다.</p>
+</main>
+
+<script>
+/*
+ * 초대 링크를 받아 앱으로 넘긴다.
+ *
+ * 앱이 없는 사람이 눌렀을 때 아무 일도 안 일어나면 안 되므로,
+ * 링크는 항상 이 웹 페이지를 거친다. 여기서 앱을 열어보고
+ * 실패하면 사용자가 설치 버튼을 누를 수 있게 남겨둔다.
+ *
+ * 자동으로 스토어로 튕기지는 않는다 — 앱이 있는데도 스토어로 가버리면
+ * 더 헷갈리고, 브라우저마다 동작이 달라 신뢰할 수 없다.
+ */
+const params = new URLSearchParams(location.search);
+const guardian = params.get("g");
+const room = params.get("r");
+
+const code = guardian || room || "";
+const isRoom = !!room;
+
+document.getElementById("code").textContent =
+  code ? (isRoom ? "#" + code : code.split("").join(" ")) : "----";
+document.getElementById("kind").textContent =
+  isRoom ? "공유 캘린더 방 코드" : "보호자 연동 코드";
+document.getElementById("title").textContent =
+  isRoom ? "공유 캘린더 초대" : "보호자 연동 초대";
+document.getElementById("desc").textContent = isRoom
+  ? "친구들과 일정을 함께 보는 방에 초대받았어요."
+  : "자녀의 일정을 함께 볼 수 있도록 초대받았어요.";
+
+const deepLink = isRoom ? `myday://join?r=${code}` : `myday://join?g=${code}`;
+document.getElementById("open").href = deepLink;
+
+// 앱이 깔려 있으면 바로 열어준다. 실패해도 화면은 그대로 남는다.
+if (code) {
+  setTimeout(() => { location.href = deepLink; }, 400);
+}
+</script>
+</body>
+</html>

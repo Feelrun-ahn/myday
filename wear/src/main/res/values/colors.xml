@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 적응형 아이콘 배경. 라이트/다크 상관없이 흰색으로 고정한다 —
+         런처 배경이 어두울 때 로고가 사라지지 않게. -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="splash_background">#FFFFFF</color>
+</resources>

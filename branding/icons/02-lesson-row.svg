@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>교시 행 — 앱의 홈 화면 한 줄</title>
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <g>
+    <!-- 카드 3장이 쌓인 모습. 가운데가 '지금 이 수업'. -->
+    <rect x="268" y="290" width="488" height="128" rx="40" fill="#F7F7F5"/>
+    <rect x="304" y="330" width="26" height="48" rx="13" fill="#FFD75E"/>
+    <rect x="368" y="342" width="200" height="24" rx="12" fill="#D8D8D2"/>
+
+    <!-- 강조되는 가운데 카드 -->
+    <rect x="244" y="440" width="536" height="144" rx="44" fill="#111111"/>
+    <rect x="288" y="486" width="30" height="52" rx="15" fill="#66D9E8"/>
+    <rect x="356" y="498" width="240" height="28" rx="14" fill="#FFFFFF"/>
+    <rect x="628" y="500" width="108" height="24" rx="12" fill="rgba(255,255,255,0.32)"/>
+
+    <rect x="268" y="606" width="488" height="128" rx="40" fill="#F7F7F5"/>
+    <rect x="304" y="646" width="26" height="48" rx="13" fill="#6FB8F5"/>
+    <rect x="368" y="658" width="164" height="24" rx="12" fill="#D8D8D2"/>
+  </g>
+</svg>

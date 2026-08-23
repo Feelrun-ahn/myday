@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- NEIS 캐시는 백업할 이유가 없다. 설정만 남긴다. -->
+    <exclude domain="database" path="myday.db" />
+</full-backup-content>

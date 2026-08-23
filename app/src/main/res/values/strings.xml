@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">마이데이</string>
+    <string name="widget_next_class">다음 수업</string>
+    <string name="widget_today">오늘 시간표</string>
+    <string name="widget_week">주간 시간표</string>
+    <string name="widget_meal">오늘 급식</string>
+    <string name="widget_meal_detail">급식 상세</string>
+    <string name="widget_routine">루틴 진행률</string>
+    <string name="widget_todo">오늘 할 일</string>
+    <string name="widget_summary">한 줄 요약</string>
+    <string name="widget_notice">안내</string>
+    <string name="notification_channel_id">routine</string>
+    <!-- Firebase 콘솔 → 프로젝트 설정 → 웹 클라이언트 ID 를 넣는다. -->
+    <string name="default_web_client_id_placeholder">여기에_웹_클라이언트_ID</string>
+    <string name="notification_channel_notice">안내</string>
+</resources>

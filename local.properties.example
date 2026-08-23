@@ -1,0 +1,6 @@
+# Cloudflare Worker 주소. 릴리스에서는 이것만 있으면 된다.
+WORKER_BASE=https://hakgyo-api.<계정>.workers.dev
+
+# NEIS 키는 Worker 가 secret 으로 들고 있다 (wrangler secret put NEIS_KEY).
+# 아래는 프록시 없이 직접 붙어 볼 때만 쓰는 개발용. 비워 두면 Worker 를 쓴다.
+NEIS_KEY=

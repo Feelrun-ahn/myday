@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이데이 · 신고 관리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg:#fff; --surface:#f7f7f5; --ink:#111; --ink2:#57574f;
+    --ink3:#9a9a92; --line:#e4e4de; --accent:#111; --warn:#ff9e80;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0e0e10; --surface:#181a1e; --ink:#f2f3f6;
+      --ink2:rgba(242,243,246,.72); --ink3:rgba(242,243,246,.48);
+      --line:rgba(255,255,255,.12); --accent:#f2f3f6;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;
+    line-height:1.6;letter-spacing:-.01em}
+  main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:26px;font-weight:700;letter-spacing:-.03em;margin:0 0 4px}
+  .meta{color:var(--ink3);font-size:14px;margin-bottom:28px}
+  button{font-family:inherit;font-size:14px;font-weight:600;border:none;cursor:pointer;
+    border-radius:13px;padding:11px 18px;background:var(--accent);
+    color:var(--bg);letter-spacing:-.01em}
+  button.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  button.small{padding:7px 12px;font-size:12px;border-radius:50px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .card{background:var(--surface);border-radius:17px;padding:18px;margin-bottom:10px}
+  .card.done{background:transparent;border:1.5px solid var(--line);opacity:.6}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;
+    border-radius:50px;background:var(--warn);color:#111}
+  .tag.grey{background:var(--line);color:var(--ink2)}
+  .label{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.06em;
+    margin:16px 0 6px}
+  .content{background:var(--bg);border-radius:11px;padding:12px;font-size:14px;
+    color:var(--ink);white-space:pre-wrap;word-break:break-all}
+  .muted{color:var(--ink3);font-size:13px}
+  .empty{text-align:center;color:var(--ink3);padding:60px 0}
+  .filters{display:flex;gap:6px;margin-bottom:18px}
+  .filters button{background:var(--surface);color:var(--ink2);border-radius:50px;
+    padding:8px 14px;font-size:13px}
+  .filters button[aria-selected="true"]{background:var(--accent);color:var(--bg)}
+  #gate{text-align:center;padding:80px 0}
+  code{background:var(--surface);padding:2px 6px;border-radius:5px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>신고 관리</h1>
+  <p class="meta">마이데이 운영자 전용</p>
+
+  <div id="gate">
+    <p class="muted" style="margin-bottom:20px">운영자 계정으로 로그인해 주세요.</p>
+    <button id="signin">Google 로그인</button>
+    <p id="gateMsg" class="muted" style="margin-top:16px"></p>
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="row" style="margin-bottom:18px">
+      <span class="muted" id="who"></span>
+      <span style="flex:1"></span>
+      <button class="ghost small" id="signout">로그아웃</button>
+    </div>
+
+    <div class="filters">
+      <button data-f="pending" aria-selected="true">검토 대기</button>
+      <button data-f="resolved" aria-selected="false">처리 완료</button>
+      <button data-f="all" aria-selected="false">전체</button>
+    </div>
+
+    <div id="list"></div>
+  </div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getFirestore, collection, query, where, orderBy, onSnapshot,
+  doc, updateDoc, deleteDoc, serverTimestamp,
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+/*
+ * 아래 값은 Firebase 콘솔 → 프로젝트 설정 → 내 앱 → 웹 앱에서 받는다.
+ * 웹 API 키는 비밀이 아니다. 실제 방어는 Firestore 보안 규칙이 한다 —
+ * reports 컬렉션은 ADMIN_UID 만 읽을 수 있게 막혀 있다.
+ */
+const firebaseConfig = {
+  apiKey: "AIzaSyBNENvQ1nv_k6r1i_sMHGay6MP_X2xzJ7M",
+  authDomain: "myday-f4a17.firebaseapp.com",
+  projectId: "myday-f4a17",
+  appId: "1:588036527084:web:a7881dd54fe6abe0d226c9",
+};
+
+const ADMIN_UID = "CJSjzqFFKbMhEGpAl35IAuoWICC3";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = (id) => document.getElementById(id);
+let unsub = null;
+let filter = "pending";
+
+$("signin").onclick = () =>
+  signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => {
+    $("gateMsg").textContent = "로그인에 실패했어요: " + e.code;
+  });
+
+$("signout").onclick = () => signOut(auth);
+
+document.querySelectorAll(".filters button").forEach((b) => {
+  b.onclick = () => {
+    filter = b.dataset.f;
+    document.querySelectorAll(".filters button").forEach((x) =>
+      x.setAttribute("aria-selected", String(x === b))
+    );
+    subscribe();
+  };
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    $("gate").style.display = "block";
+    $("panel").style.display = "none";
+    if (unsub) { unsub(); unsub = null; }
+    return;
+  }
+  if (user.uid !== ADMIN_UID) {
+    $("gateMsg").textContent = "이 계정은 운영자가 아닙니다.";
+    signOut(auth);
+    return;
+  }
+  $("gate").style.display = "none";
+  $("panel").style.display = "block";
+  $("who").textContent = user.email;
+  subscribe();
+});
+
+function subscribe() {
+  if (unsub) unsub();
+  const base = collection(db, "reports");
+  const q = filter === "all"
+    ? query(base, orderBy("createdAt", "desc"))
+    : query(base, where("status", "==", filter), orderBy("createdAt", "desc"));
+
+  unsub = onSnapshot(q, (snap) => {
+    const list = $("list");
+    if (snap.empty) {
+      list.innerHTML = '<div class="empty">해당하는 신고가 없습니다.</div>';
+      return;
+    }
+    list.innerHTML = "";
+    snap.forEach((d) => list.appendChild(card(d.id, d.data())));
+  }, (err) => {
+    $("list").innerHTML =
+      '<div class="empty">읽지 못했습니다. 보안 규칙을 확인해 주세요.<br><code>' +
+      err.code + "</code></div>";
+  });
+}
+
+function when(ts) {
+  if (!ts?.toDate) return "";
+  return ts.toDate().toLocaleString("ko-KR");
+}
+
+function card(id, r) {
+  const el = document.createElement("div");
+  el.className = "card" + (r.status === "resolved" ? " done" : "");
+
+  const memo = r.contentMemo ? "\n\n" + r.contentMemo : "";
+  el.innerHTML = `
+    <div class="row">
+      <span class="tag ${r.status === "resolved" ? "grey" : ""}">${r.reason || "신고"}</span>
+      <span class="muted">${r.roomName || ""}</span>
+      <span style="flex:1"></span>
+      <span class="muted">${when(r.createdAt)}</span>
+    </div>
+
+    <div class="label">신고된 내용</div>
+    <div class="content"></div>
+
+    <div class="label">작성자</div>
+    <div class="muted">${escapeHtml(r.authorNick || "")} · <code>${r.authorUid || ""}</code></div>
+
+    <div class="row" style="margin-top:18px">
+      ${r.status === "resolved"
+        ? '<span class="muted">처리 완료</span>'
+        : '<button class="small" data-act="resolve">처리 완료</button>' +
+          '<button class="ghost small" data-act="remove">원본 삭제</button>'}
+      <span style="flex:1"></span>
+      <button class="ghost small" data-act="drop">신고 기록 삭제</button>
+    </div>
+  `;
+
+  // 신고된 내용은 사용자가 쓴 글이므로 HTML 로 넣지 않는다
+  el.querySelector(".content").textContent =
+    (r.contentTitle || "") + (r.contentDate ? "  (" + r.contentDate + ")" : "") + memo;
+
+  el.querySelector('[data-act="resolve"]')?.addEventListener("click", async () => {
+    await updateDoc(doc(db, "reports", id), {
+      status: "resolved",
+      resolvedAt: serverTimestamp(),
+    });
+  });
+
+  el.querySelector('[data-act="remove"]')?.addEventListener("click", async () => {
+    if (!confirm("원본 일정을 삭제할까요? 되돌릴 수 없습니다.")) return;
+    try {
+      await deleteDoc(doc(db, "rooms", r.roomId, "items", r.itemId));
+    } catch (e) {
+      alert("원본을 지우지 못했습니다: " + e.code);
+      return;
+    }
+    await updateDoc(doc(db, "reports", id), {
+      status: "resolved",
+      resolvedAt: serverTimestamp(),
+      action: "deleted",
+    });
+  });
+
+  el.querySelector('[data-act="drop"]').addEventListener("click", async () => {
+    if (!confirm("신고 기록을 지울까요?")) return;
+    await deleteDoc(doc(db, "reports", id));
+  });
+
+  return el;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
+  );
+}
+</script>
+</body>
+</html>

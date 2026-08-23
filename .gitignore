@@ -1,0 +1,15 @@
+local.properties
+app/google-services.json
+firebase/functions/node_modules/
+*.jks
+*.keystore
+.gradle/
+build/
+*/build/
+.idea/
+local.properties
+*.jks
+*.keystore
+*.hprof
+worker/node_modules/
+worker/.wrangler/

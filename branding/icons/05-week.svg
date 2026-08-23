@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>주간 — 가로 행과 오늘 표시</title>
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <g>
+    <rect x="300" y="304" width="288" height="52" rx="26" fill="#F0F0EC"/>
+    <rect x="300" y="304" width="112" height="52" rx="26" fill="#FF9E80"/>
+
+    <rect x="300" y="384" width="376" height="52" rx="26" fill="#F0F0EC"/>
+    <rect x="300" y="384" width="196" height="52" rx="26" fill="#FFD75E"/>
+
+    <!-- 오늘 -->
+    <rect x="272" y="464" width="452" height="60" rx="30" fill="#111111"/>
+    <rect x="272" y="464" width="228" height="60" rx="30" fill="#66D9E8"/>
+
+    <rect x="300" y="552" width="336" height="52" rx="26" fill="#F0F0EC"/>
+    <rect x="300" y="552" width="148" height="52" rx="26" fill="#7BD88F"/>
+
+    <rect x="300" y="632" width="264" height="52" rx="26" fill="#F0F0EC"/>
+    <rect x="300" y="632" width="180" height="52" rx="26" fill="#B8A6FF"/>
+  </g>
+</svg>

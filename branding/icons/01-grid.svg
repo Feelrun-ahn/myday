@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>격자 — 시간표 그 자체</title>
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <g>
+    <!-- 4x4 격자. 앱의 주간 시간표 셀을 그대로 축약했다. -->
+    <!-- 1행 -->
+    <rect x="272" y="272" width="106" height="106" rx="24" fill="#FF9E80"/>
+    <rect x="392" y="272" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="512" y="272" width="106" height="106" rx="24" fill="#66D9E8"/>
+    <rect x="632" y="272" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <!-- 2행 -->
+    <rect x="272" y="392" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="392" y="392" width="106" height="106" rx="24" fill="#FFD75E"/>
+    <rect x="512" y="392" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="632" y="392" width="106" height="106" rx="24" fill="#7BD88F"/>
+    <!-- 3행 -->
+    <rect x="272" y="512" width="106" height="106" rx="24" fill="#6FB8F5"/>
+    <rect x="392" y="512" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="512" y="512" width="106" height="106" rx="24" fill="#FFB570"/>
+    <rect x="632" y="512" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <!-- 4행 -->
+    <rect x="272" y="632" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="392" y="632" width="106" height="106" rx="24" fill="#B8A6FF"/>
+    <rect x="512" y="632" width="106" height="106" rx="24" fill="#F0F0EC"/>
+    <rect x="632" y="632" width="106" height="106" rx="24" fill="#F0F0EC"/>
+  </g>
+</svg>
